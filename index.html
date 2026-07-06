@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light only">
+<title>Malaisie — Adem &amp; Ornella · 12–29 juillet 2026</title>
+<style>
+  :root {
+    --ink: #3a2a20;
+    --paper: #fbf0df;
+    --jade: #c2632e;
+    --jade-deep: #9c3d1e;
+    --clay: #d98236;
+    --gold: #e8a23c;
+    --mist: #f3e2c8;
+    --line: #e2c9a4;
+    --sand: #f7e6cb;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light only;
+    background: #fbf0df;
+  }
+  body {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Empêche l'inversion des couleurs en mode sombre du téléphone */
+  @media (prefers-color-scheme: dark) {
+    html, body { background: #fbf0df !important; color: #3a2a20 !important; }
+  }
+  .wrap { max-width: 740px; margin: 0 auto; padding: 0 20px 80px; }
+
+  /* HERO */
+  header.hero {
+    background:
+      radial-gradient(circle at 80% -10%, rgba(255,221,140,0.45), transparent 50%),
+      linear-gradient(155deg, #9c3d1e, #d98236 60%, #e8a23c);
+    color: #fff6e8;
+    padding: 64px 24px 52px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header.hero::after {
+    content: "";
+    position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.035) 0 2px, transparent 2px 14px);
+    pointer-events: none;
+  }
+  .hero .kicker {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.42em;
+    font-size: 11px;
+    font-weight: 600;
+    opacity: 0.82;
+    margin-bottom: 22px;
+    padding-left: 0.42em;
+  }
+  .hero h1 {
+    font-size: clamp(40px, 11vw, 76px);
+    line-height: 0.95;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin-bottom: 18px;
+    text-shadow: 0 2px 30px rgba(0,0,0,0.2);
+  }
+  .hero h1 em { font-style: italic; color: #ffe9b0; }
+  .hero .sub {
+    font-size: 17px;
+    opacity: 0.92;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+  .hero .dates {
+    display: inline-block;
+    margin-top: 26px;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 100px;
+    padding: 9px 22px;
+  }
+
+  /* SECTION TITLES */
+  h2.sec {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    color: var(--jade);
+    font-weight: 700;
+    margin: 54px 0 6px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--line);
+    display: flex; align-items: baseline; gap: 10px;
+  }
+  h2.sec .no {
+    color: var(--clay);
+    font-size: 12px;
+  }
+
+  .lead {
+    font-size: 18px;
+    margin: 22px 0;
+    color: #2a1d14;
+  }
+  .lead strong { color: var(--jade-deep); }
+
+  /* SNAPSHOT CARDS */
+  .snapshot {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 24px 0;
+  }
+  .snap {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .snap .lab {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--clay); font-weight: 700; margin-bottom: 6px;
+  }
+  .snap .val { font-size: 16px; font-weight: 600; color: var(--ink); }
+  .snap .val small { display:block; font-weight: 400; font-size: 13px; color:#6b7470; margin-top:2px; }
+
+  /* FLIGHT STRIP */
+  .flight {
+    background: #7d2f15;
+    color: #fbeede;
+    border-radius: 16px;
+    padding: 22px 24px;
+    margin: 18px 0;
+  }
+  .flight .route {
+    display:flex; align-items:center; justify-content:space-between;
+    gap: 14px;
+  }
+  .flight .pt { text-align:center; }
+  .flight .pt .code { font-size: 26px; font-weight:700; letter-spacing:0.02em; }
+  .flight .pt .time { font-size: 13px; opacity:0.8; font-family:"Helvetica Neue",Arial,sans-serif; }
+  .flight .mid { flex:1; text-align:center; }
+  .flight .mid .dash { border-top:1px dashed rgba(255,255,255,0.4); position:relative; margin: 8px 0; }
+  .flight .mid .dash::after { content:"✈"; position:absolute; right:-2px; top:-11px; font-size:13px; }
+  .flight .mid .det { font-size:11px; opacity:0.78; font-family:"Helvetica Neue",Arial,sans-serif; }
+  .flight .day { font-family:"Helvetica Neue",Arial,sans-serif; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; opacity:0.7; margin-bottom:12px; }
+  .flight + .flight { margin-top: 12px; }
+  .flight .ref { margin-top:14px; padding-top:12px; border-top:1px solid rgba(255,255,255,0.18); font-family:"Helvetica Neue",Arial,sans-serif; font-size:12px; opacity:0.8; }
+
+  /* TRANSFERTS */
+  .trf { background:#fff; border:1px solid #e6d9c8; border-radius:14px; padding:16px 18px; margin:14px 0; }
+  .trf .top { display:flex; justify-content:space-between; align-items:baseline; gap:10px; margin-bottom:8px; }
+  .trf .rte { font-weight:700; font-size:16px; color:#5a3a22; }
+  .trf .dt { font-family:"Helvetica Neue",Arial,sans-serif; font-size:12px; color:var(--clay); white-space:nowrap; }
+  .trf .hrs { font-family:"Helvetica Neue",Arial,sans-serif; font-size:14px; color:#3a2a1c; margin-bottom:6px; }
+  .trf .meta { font-family:"Helvetica Neue",Arial,sans-serif; font-size:12.5px; color:#6a574a; }
+  .trf .meta b { color:#5a3a22; }
+
+  /* TIMELINE / STOPS */
+  .stop {
+    position: relative;
+    padding: 26px 0 26px 28px;
+    border-left: 2px solid var(--line);
+    margin-left: 6px;
+  }
+  .stop:last-child { border-left-color: transparent; }
+  .stop::before {
+    content: "";
+    position: absolute; left: -9px; top: 30px;
+    width: 16px; height: 16px; border-radius: 50%;
+    background: var(--clay);
+    border: 3px solid var(--paper);
+  }
+  .stop.sea::before { background: #1f9b9b; }
+  .stop .head {
+    display:flex; align-items:baseline; gap:12px; flex-wrap:wrap;
+    margin-bottom: 4px;
+  }
+  .stop h3 {
+    font-size: 25px; font-weight:700; color: var(--jade-deep);
+    letter-spacing:-0.01em;
+  }
+  .stop .nights {
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size: 11px; letter-spacing:0.1em; text-transform:uppercase;
+    background: var(--mist); color: var(--jade-deep);
+    padding: 4px 11px; border-radius: 100px; font-weight:600;
+  }
+  .stop .when {
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:12px; color:var(--clay); letter-spacing:0.08em;
+    text-transform:uppercase; font-weight:600; margin-bottom:12px;
+  }
+  .stop p { margin-bottom: 12px; }
+  .stop ul { list-style: none; margin: 8px 0 14px; }
+  .stop ul li {
+    position: relative; padding-left: 22px; margin-bottom: 8px; font-size: 15.5px;
+  }
+  .stop ul li::before {
+    content: ""; position:absolute; left:4px; top:11px;
+    width:6px; height:6px; border-radius:50%; background: var(--gold);
+  }
+  .stop ul li b { color: var(--jade-deep); }
+
+  .tip {
+    background: var(--sand);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 16px;
+    margin: 10px 0;
+    font-size: 14.5px;
+  }
+  .tip .t {
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:10px; letter-spacing:0.16em; text-transform:uppercase;
+    color: var(--clay); font-weight:700; display:block; margin-bottom:3px;
+  }
+  .move {
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size: 13px; color:#5a6460;
+    background:#fff; border:1px dashed var(--line); border-radius:10px;
+    padding:10px 14px; margin: 4px 0 0;
+  }
+  .move b { color: var(--jade); }
+
+  /* FOOD / GENERIC CARD GRID */
+  .cards { display:grid; gap:12px; margin: 18px 0; }
+  .card {
+    background:#fff; border:1px solid var(--line); border-radius:14px;
+    padding: 16px 18px;
+  }
+  .card h4 {
+    font-size: 18px; color: var(--jade-deep); margin-bottom:4px;
+    display:flex; align-items:baseline; gap:8px;
+  }
+  .card h4 .price {
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:12px; color:var(--clay); font-weight:700; margin-left:auto;
+  }
+  .card p { font-size: 14.5px; color:#41504b; }
+  .card .halal {
+    display:inline-block; margin-top:8px;
+    font-family:"Helvetica Neue",Arial,sans-serif; font-size:10px;
+    letter-spacing:0.1em; text-transform:uppercase; font-weight:700;
+    color: var(--jade); border:1px solid var(--jade); border-radius:100px;
+    padding:2px 9px;
+  }
+
+  /* APPS */
+  .apps { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin:18px 0; }
+  .app {
+    background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 16px;
+  }
+  .app .nm { font-size:17px; font-weight:700; color:var(--jade-deep); }
+  .app .ds { font-size:13.5px; color:#51605b; margin-top:3px; }
+
+  /* CHECKLIST */
+  .check { background:#fff; border:1px solid var(--line); border-radius:14px; padding: 6px 20px; margin:18px 0; }
+  .check li { list-style:none; padding: 12px 0 12px 34px; position:relative; border-bottom:1px solid var(--mist); font-size:15.5px; }
+  .check li:last-child { border-bottom:none; }
+  .check li::before {
+    content:""; position:absolute; left:0; top:14px;
+    width:18px; height:18px; border:2px solid var(--jade); border-radius:5px;
+  }
+  .check li b { color: var(--jade-deep); }
+
+  /* BUDGET TABLE */
+  table.budget { width:100%; border-collapse:collapse; margin:18px 0; background:#fff; border-radius:14px; overflow:hidden; border:1px solid var(--line); }
+  table.budget td, table.budget th { padding: 12px 16px; text-align:left; font-size:15px; border-bottom:1px solid var(--mist); }
+  table.budget th { font-family:"Helvetica Neue",Arial,sans-serif; font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--clay); }
+  table.budget td:last-child, table.budget th:last-child { text-align:right; font-variant-numeric: tabular-nums; }
+  table.budget tr:last-child td { border-bottom:none; font-weight:700; color:var(--jade-deep); background:var(--sand); }
+
+  .note { font-size:13px; color:#6b7470; font-style:italic; margin-top:8px; }
+
+  footer {
+    text-align:center; margin-top:60px; padding-top:30px;
+    border-top:2px solid var(--line);
+    font-family:"Helvetica Neue",Arial,sans-serif; font-size:12px; color:#8a948f;
+    letter-spacing:0.05em;
+  }
+  @media (max-width:520px){
+    .snapshot, .apps { grid-template-columns:1fr; }
+    .flight .pt .code { font-size:22px; }
+  }
+
+  /* COUP DE COEUR badge */
+  .stop .fav {
+    display:inline-block; font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:10px; letter-spacing:0.14em; text-transform:uppercase; font-weight:700;
+    color:#fff; background:var(--clay); padding:3px 10px; border-radius:100px;
+    margin-bottom:10px;
+  }
+  /* mini intro paragraph under section */
+  .sub-intro { font-size:15.5px; color:#4a382c; margin: 14px 0 4px; }
+  /* practical two-col facts */
+  .facts { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin:18px 0; }
+  .fact { background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 16px; }
+  .fact .fl { font-family:"Helvetica Neue",Arial,sans-serif; font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:var(--clay); font-weight:700; margin-bottom:5px; }
+  .fact .fv { font-size:15px; color:var(--ink); }
+  .fact .fv b { color:var(--jade-deep); }
+
+  /* RECAP par ville */
+  .recap-city { background:#fff; border:1px solid var(--line); border-radius:14px; padding: 18px 20px; margin: 14px 0; }
+  .recap-city h3 {
+    font-size: 21px; color: var(--jade-deep); font-weight:700; margin-bottom:2px;
+    display:flex; align-items:baseline; gap:10px;
+  }
+  .recap-city .rc-when {
+    font-family:"Helvetica Neue",Arial,sans-serif; font-size:11px;
+    letter-spacing:0.1em; text-transform:uppercase; color:var(--clay);
+    font-weight:600; margin-bottom:12px;
+  }
+  .recap-city ul { list-style:none; margin:0; }
+  .recap-city ul li { position:relative; padding-left:20px; margin-bottom:7px; font-size:15px; }
+  .recap-city ul li::before { content:""; position:absolute; left:3px; top:9px; width:6px; height:6px; border-radius:50%; background:var(--gold); }
+  .recap-city ul li b { color:var(--jade-deep); }
+  .recap-city.sea h3 { color:#157878; }
+  .recap-city.sea ul li::before { background:#1f9b9b; }
+
+  /* MENU BURGER */
+  .burger-btn {
+    position: fixed; top: 16px; right: 16px; z-index: 1000;
+    width: 48px; height: 48px; border-radius: 12px; border: none;
+    background: rgba(156,61,30,0.95); color: #fff6e8; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+  }
+  .burger-btn span { display:block; width: 22px; height: 2.5px; background: #fff6e8; border-radius: 2px; transition: 0.25s; }
+  .burger-btn.open span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+  .burger-btn.open span:nth-child(2) { opacity: 0; }
+  .burger-btn.open span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+  .nav-overlay {
+    position: fixed; inset: 0; z-index: 999;
+    background: rgba(58,42,32,0.5); backdrop-filter: blur(2px);
+    opacity: 0; pointer-events: none; transition: opacity 0.25s;
+  }
+  .nav-overlay.open { opacity: 1; pointer-events: auto; }
+  .nav-panel {
+    position: fixed; top: 0; right: 0; z-index: 1000;
+    width: min(82vw, 320px); height: 100%;
+    background: linear-gradient(165deg, #9c3d1e, #c2632e);
+    color: #fff6e8; padding: 76px 0 30px;
+    transform: translateX(100%); transition: transform 0.28s ease;
+    overflow-y: auto; box-shadow: -6px 0 24px rgba(0,0,0,0.3);
+  }
+  .nav-panel.open { transform: translateX(0); }
+  .nav-panel .nav-title {
+    font-family: "Helvetica Neue", Arial, sans-serif; font-size: 11px;
+    letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.7;
+    padding: 0 26px; margin: 14px 0 8px;
+  }
+  .nav-panel a {
+    display: block; padding: 12px 26px; color: #fff6e8; text-decoration: none;
+    font-size: 17px; border-left: 3px solid transparent; transition: 0.15s;
+  }
+  .nav-panel a:hover, .nav-panel a:active { background: rgba(255,255,255,0.12); border-left-color: #e8a23c; }
+  .nav-panel a .a-sub { display:block; font-family:"Helvetica Neue",Arial,sans-serif; font-size: 11.5px; opacity: 0.72; margin-top: 2px; }
+  .nav-panel .nav-div { height:1px; background: rgba(255,255,255,0.18); margin: 12px 26px; }
+
+  /* SECTION VILLE */
+  .city { scroll-margin-top: 14px; margin: 0 0 8px; }
+  .city-banner {
+    background: linear-gradient(135deg, #9c3d1e, #d98236);
+    color: #fff6e8; border-radius: 16px 16px 0 0;
+    padding: 20px 22px 16px; margin-top: 34px;
+  }
+  .city-banner.sea { background: linear-gradient(135deg, #146b6b, #1f9b9b); }
+  .city-banner .cb-no { font-family:"Helvetica Neue",Arial,sans-serif; font-size:12px; letter-spacing:0.18em; text-transform:uppercase; opacity:0.8; }
+  .city-banner h2 { font-size: 27px; margin: 4px 0 2px; border:none; padding:0; color:#fff6e8; }
+  .city-banner .cb-when { font-family:"Helvetica Neue",Arial,sans-serif; font-size:13.5px; opacity:0.9; }
+  .city-banner .cb-nights { display:inline-block; margin-top:8px; background:rgba(255,255,255,0.2); border-radius:20px; padding:3px 12px; font-family:"Helvetica Neue",Arial,sans-serif; font-size:12px; }
+  .city-body { background:#fff; border:1px solid #e6d9c8; border-top:none; border-radius:0 0 16px 16px; padding: 18px 20px 22px; }
+  .city-body h4.blk { font-family:"Helvetica Neue",Arial,sans-serif; font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:var(--jade); margin: 18px 0 8px; }
+  .city-body h4.blk:first-child { margin-top: 4px; }
+  .city-body ul { margin: 0 0 4px; padding-left: 20px; }
+  .city-body ul li { margin-bottom: 7px; }
+  .back-top { display:block; text-align:center; font-family:"Helvetica Neue",Arial,sans-serif; font-size:12px; color:var(--clay); text-decoration:none; margin:14px 0 0; opacity:0.8; }
+
+  /* SOUS-ZONES & FICHES LIEUX */
+  .zone { font-family:"Helvetica Neue",Arial,sans-serif; font-size:12.5px; letter-spacing:0.08em; text-transform:uppercase; color:#fff6e8; background:var(--jade-deep); border-radius:8px; padding:6px 12px; margin:22px 0 12px; display:inline-block; }
+  .zone.sea { background:var(--jade); }
+  .spot { border-left:3px solid var(--gold); padding:2px 0 2px 13px; margin:0 0 15px; }
+  .spot h5 { margin:0 0 3px; font-size:16.5px; color:#5a3a22; font-weight:700; }
+  .spot .meta { font-family:"Helvetica Neue",Arial,sans-serif; font-size:12px; color:var(--clay); margin:0 0 5px; }
+  .spot p { margin:0; font-size:14.5px; line-height:1.5; }
+  .spot .gmaps { font-family:"Helvetica Neue",Arial,sans-serif; font-size:11.5px; color:var(--jade); margin-top:3px; }
+
+  /* CHECKLIST */
+  .ck-group { background:#fff; border:1px solid #e6d9c8; border-radius:14px; padding:6px 4px; margin:12px 0; }
+  .ck-item { display:flex; align-items:flex-start; gap:11px; padding:10px 14px; cursor:pointer; border-bottom:1px solid #f1e7d8; -webkit-tap-highlight-color:transparent; }
+  .ck-item:last-child { border-bottom:none; }
+  .ck-box { flex-shrink:0; width:22px; height:22px; border:2px solid var(--clay); border-radius:6px; margin-top:1px; display:flex; align-items:center; justify-content:center; transition:0.15s; }
+  .ck-box::after { content:"✓"; color:#fff; font-size:14px; font-weight:700; opacity:0; transform:scale(0.5); transition:0.15s; }
+  .ck-item.done .ck-box { background:var(--jade); border-color:var(--jade); }
+  .ck-item.done .ck-box::after { opacity:1; transform:scale(1); }
+  .ck-item.done .ck-txt { opacity:0.5; text-decoration:line-through; }
+  .ck-txt { font-size:15px; line-height:1.4; }
+  .ck-txt b { color:#5a3a22; }
+  .ck-sub { font-family:"Helvetica Neue",Arial,sans-serif; font-size:12px; color:var(--clay); display:block; margin-top:1px; }
+  .ck-cat { font-family:"Helvetica Neue",Arial,sans-serif; font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:var(--jade); margin:20px 0 6px; }
+  .ck-reset { display:block; margin:14px auto 0; background:none; border:1px solid #e6d9c8; border-radius:20px; padding:7px 18px; color:var(--clay); font-size:13px; cursor:pointer; }
+
+</style>
+</head>
+<body>
+
+<button class="burger-btn" id="burger" aria-label="Menu" onclick="toggleNav()">
+  <span></span><span></span><span></span>
+</button>
+<div class="nav-overlay" id="overlay" onclick="toggleNav()"></div>
+<nav class="nav-panel" id="navpanel">
+  <div class="nav-title">Le voyage</div>
+  <a href="#top" onclick="toggleNav()">Accueil</a>
+  <a href="#depart" onclick="toggleNav()">Jour du départ 🚌</a>
+  <a href="#vols" onclick="toggleNav()">Les vols ✈️</a>
+  <a href="#avant" onclick="toggleNav()">Avant de partir</a>
+  <div class="nav-div"></div>
+  <div class="nav-title">Hébergement &amp; transferts</div>
+  <a href="#kl1" onclick="toggleNav()">Kuala Lumpur <span class="a-sub">13–16 juil · arrivée</span></a>
+  <a href="#taman" onclick="toggleNav()">Taman Negara <span class="a-sub">16–18 juil · jungle</span></a>
+  <a href="#perhentian" onclick="toggleNav()">Îles Perhentian <span class="a-sub">18–20 juil · plages</span></a>
+  <a href="#cameron" onclick="toggleNav()">Cameron Highlands <span class="a-sub">20–21 juil · montagne</span></a>
+  <a href="#langkawi" onclick="toggleNav()">Langkawi <span class="a-sub">21–26 juil · détente</span></a>
+  <a href="#kl2" onclick="toggleNav()">Kuala Lumpur <span class="a-sub">26–29 juil · fin & shopping</span></a>
+  <div class="nav-div"></div>
+  <div class="nav-title">Pratique</div>
+  <a href="#checklist" onclick="toggleNav()">Checklist &amp; à acheter</a>
+  <a href="#pratique" onclick="toggleNav()">Infos pratiques</a>
+  <a href="#apps" onclick="toggleNav()">Apps utiles</a>
+  <a href="#budget" onclick="toggleNav()">Budget</a>
+  <a href="#reflexes" onclick="toggleNav()">Bons réflexes</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="kicker">Carnet de voyage</div>
+  <h1>Malaisie<br><em>en deux semaines</em></h1>
+  <p class="sub">Jungle ancestrale, plantations dans la brume, villes coloniales multicolores, street food légendaire et îles de la mer d'Andaman.</p>
+  <div class="dates">12 → 29 juillet 2026 · Adem &amp; Ornella</div>
+</header>
+
+<div class="wrap">
+
+  <p class="lead">Tout est réservé, du premier au dernier jour : vols, six hôtels et tous les transferts. Ce carnet <strong>logistique</strong> regroupe vols, hébergements, transferts et infos pratiques — rien d'autre. Le programme jour par jour, les activités et les restos sont dans le carnet <strong>« Planning »</strong> séparé. Bonne nouvelle pour juillet : la saison est idéale partout, et la nourriture halal est partout.</p>
+
+  
+<!-- JOUR DU DEPART -->
+  <h2 class="sec" id="depart"><span class="no">✦</span> Jour du départ · dim. 12 juillet</h2>
+  <p>Le plan pour rejoindre CDG depuis Tours : <strong>FlixBus jusqu’à Paris-Bercy, puis métro 14 + RER B + CDGVAL jusqu’au Terminal 1.</strong> Arrivée prévue au Terminal 1 vers 11h27, soit ~5h avant le vol. Large.</p>
+
+  <div class="flight">
+    <div class="day">1 · FlixBus · réservé</div>
+    <div class="route">
+      <div class="pt"><div class="code">TOURS</div><div class="time">06:15</div></div>
+      <div class="mid"><div class="det">3h50 · direct</div><div class="dash"></div><div class="det">Gare routière Vaucanson</div></div>
+      <div class="pt"><div class="code">BERCY</div><div class="time">10:05</div></div>
+    </div>
+    <div class="ref">Arrivée : Paris, Quai de Bercy (Bercy Seine), 210 quai de Bercy 75012. ⚠️ Prévoir comment rejoindre la gare routière Vaucanson à Tours pour 6h15 (peu de transports si tôt un dimanche).</div>
+  </div>
+
+  <div class="trf">
+    <div class="top"><div class="rte">Bercy → CDG Terminal 1</div><div class="dt">~57 min</div></div>
+    <div class="hrs">métro 14 + RER B + CDGVAL · 14 €/pers</div>
+    <div class="meta">
+      <b>① À pied</b> : de la gare routière Bercy Seine à la station de métro <b>Bercy</b> (~8 min).<br>
+      <b>② Métro ligne 14</b> direction « Saint-Denis-Pleyel » jusqu’à <b>Châtelet</b> (2 arrêts, ~5 min). Passe toutes les 3 à 5 min, automatique, avec ascenseurs (pratique pour les valises). Puis changement de quai (~5 min).<br>
+      <b>③ RER B</b> à Châtelet direction « Aéroport Charles de Gaulle 2 ». Descendre à <b>Aéroport CDG 1</b> (11 arrêts, ~35 min). ⚠️ Bien prendre un RER qui dessert CDG (ex. missions EPON, ERUI…).<br>
+      <b>④ CDGVAL</b> (navette automatique <b>gratuite</b>) : de la gare RER, prendre le CDGVAL jusqu’au <b>Terminal 1</b> (~5 min, toutes les 4-5 min). C’est l’étape finale pour rejoindre le hall du Terminal 1 d’où part le vol Qatar.<br>
+      <b>Billet</b> : « Ticket Paris Région – Aéroports » (14 €/pers), à acheter à l’avance sur l’app <b>Île-de-France Mobilités</b>. Il couvre métro + RER ; le CDGVAL est gratuit.<br>
+      <b>Exemple horaire</b> : Bercy 10:31 → Châtelet 10:35 → RER B 10:41 → CDG 1 à 11:15 → CDGVAL → Terminal 1 à <b>11:27</b>. Soit ~5h avant le vol. 👌
+    </div>
+  </div>
+
+  <div class="tip"><span class="t">⚠️ La veille</span>Vérifier les éventuels travaux sur le RER B (fréquents le week-end l’été) sur l’app Transilien. En cas d’interruption, des bus de remplacement existent mais c’est plus long — partir un peu plus tôt dans ce cas.</div>
+
+  <div class="tip"><span class="t">Enregistrement &amp; embarquement</span>Comptoirs Qatar ouverts ~3h avant (≈ 13h25), fermeture ~1h avant (≈ 15h25). Embarquement vers 15h30, porte fermée ≈ 16h05. Décollage 16h25. Avec une arrivée à CDG vers 11h15, tout le temps de souffler et manger côté boarding.</div>
+
+  <a href="#top" class="back-top">↑ Retour en haut</a>
+
+  
+<!-- VOLS -->
+  <h2 class="sec" id="vols"><span class="no">✦</span> Les vols</h2>
+  <div class="flight">
+    <div class="day">Aller · dimanche 12 juillet · Qatar Airways</div>
+    <div class="route">
+      <div class="pt"><div class="code">CDG</div><div class="time">16:25</div></div>
+      <div class="mid"><div class="det">escale 1h50 à Doha (DOH)</div><div class="dash"></div><div class="det">QR040 A380 · puis QR854 B787</div></div>
+      <div class="pt"><div class="code">KUL</div><div class="time">14:15 <small>+1</small></div></div>
+    </div>
+    <div class="ref">CDG→DOH 16:25–23:45 (QR040) · DOH→KUL 01:35–14:15 le 13 (QR854) · arrivée Terminal 1 · 25 kg en soute + 7 kg cabine. En transit à Doha : suivre les panneaux « Transfer », bagages transférés automatiquement, pas de visa Qatar.</div>
+  </div>
+  <div class="flight">
+    <div class="day">Retour · mercredi 29 juillet · Qatar Airways</div>
+    <div class="route">
+      <div class="pt"><div class="code">KUL</div><div class="time">21:20</div></div>
+      <div class="mid"><div class="det">escale 2h15 à Doha (DOH)</div><div class="dash"></div><div class="det">QR855 B787 · puis QR041 A380</div></div>
+      <div class="pt"><div class="code">CDG</div><div class="time">07:30 <small>+1</small></div></div>
+    </div>
+    <div class="ref">KUL→DOH 21:20–23:25 le 29 (QR855) · DOH→CDG 01:40–07:30 le 30 (QR041) · départ Terminal 1 · Gotogate n° 1137-605-559 · demso77@hotmail.com</div>
+  </div>
+
+  
+<!-- AVANT DE PARTIR -->
+  <h2 class="sec" id="avant"><span class="no">✦</span> Avant de partir</h2>
+  <p>Peu de formalités. Le MDAC est le seul vrai impératif administratif — rappel calé au 9 juillet.</p>
+  <ul class="check">
+    <li><b>MDAC</b> — carte d'arrivée numérique à remplir en ligne pour vous deux, dans les 3 jours avant le 12 juillet (imigresen-online.imi.gov.my/mdac/main). Gratuit.</li>
+    <li><b>Passeports</b> — valides au moins 6 mois après le retour. Pas de visa pour les Français (90 jours).</li>
+    <li><b>Preuve de retour</b> — vous l'avez déjà (vol du 29). Peut être demandée à l'entrée.</li>
+    <li><b>eSIM ou carte SIM</b> — reco : <b>Airalo, forfait 10 Go / 15 jours (~17,50 €/tel)</b>, à installer avant le départ et activable dès l’atterrissage. Bien moins cher que l’illimité Holafly (~48 €) pour un usage normal avec wifi aux hôtels. Airalo permet le partage de connexion entre vos deux téléphones. Sinon SIM physique Hotlink sur place (~9 € le mois illimité). Free Mobile passe aussi.</li>
+    <li><b>Carte Revolut</b> ou N26 — retraits et paiements sans frais. Changer les euros en bureau de change, pas en banque.</li>
+    <li><b>Comptes de résa</b> — hôtels répartis sur Airbnb, Booking et Agoda (compte d'Ornella) + 2 emails. Garder toutes les confirmations en PDF hors-ligne.</li>
+  </ul>
+
+  
+<div class="city" id="kl1">
+  <div class="city-banner">
+    <div class="cb-no">Étape 1</div>
+    <h2>Kuala Lumpur</h2>
+    <div class="cb-when">13 → 16 juillet · arrivée &amp; première plongée</div>
+    <div class="cb-nights">3 nuits</div>
+  </div>
+  <div class="city-body">
+    <h4 class="blk">🚐 Comment y arriver</h4>
+    <p><b>Aéroport KUL → KL Sentral</b> en KLIA Ekspres (~12 €, 30 min, à acheter sur place). Le train arrive directement à KL Sentral, à côté de l’hôtel.</p>
+    <h4 class="blk">🏨 Hébergement</h4>
+    <p><b>TheRiv KL Sentral par SuiteDwellings</b> (Airbnb, hôte Shoba) — 6 The Riv @ Riveria City, Jalan Tun Sambanthan. Note 4,95/5, « coup de cœur », ~80 € les 3 nuits. Arrivée dès 15h. Emplacement top à KL Sentral (hub de tous les transports).</p>
+        <a href="#top" class="back-top">↑ Retour en haut</a>
+  </div>
+  </div>
+
+<div class="city" id="taman">
+  <div class="city-banner">
+    <div class="cb-no">Étape 2</div>
+    <h2>Taman Negara</h2>
+    <div class="cb-when">16 → 18 juillet · la jungle primaire</div>
+    <div class="cb-nights">2 nuits</div>
+  </div>
+  <div class="city-body">
+    <h4 class="blk">🚐 Comment y arriver</h4>
+    <div class="trf">
+    <div class="top"><div class="rte">KL → Taman Negara</div><div class="dt">16 juil</div></div>
+    <div class="hrs">08:30 → 14:00 · minibus (5h30)</div>
+    <div class="meta"><b>Han Travel</b> via 12Go · réf <b>30805738</b> · départ Travelodge Chinatown (≠ votre hôtel, ~10 min en Grab) · arrivée Parking Bus Lot Kuala Tahan · 44,72 €</div>
+  </div>
+    <h4 class="blk">🏨 Hébergement</h4>
+    <p><b>Balai Serama Guesthouse</b> (Booking, réf 6889974802 / code 0174) — Kuala Tahan, Chambre Double Deluxe, ~165 €. La guesthouse oriente vers les excursions. Dîner réputé parfait, petit-déj plus limité.</p>
+        <a href="#top" class="back-top">↑ Retour en haut</a>
+  </div>
+  </div>
+
+<div class="city" id="perhentian">
+  <div class="city-banner sea">
+    <div class="cb-no">Étape 3</div>
+    <h2>Îles Perhentian</h2>
+    <div class="cb-when">18 → 20 juillet · plages paradisiaques</div>
+    <div class="cb-nights">2 nuits</div>
+  </div>
+  <div class="city-body">
+    <h4 class="blk">🚐 Comment y arriver</h4>
+    <div class="trf">
+    <div class="top"><div class="rte">Taman Negara → Perhentian Besar</div><div class="dt">18 juil</div></div>
+    <div class="hrs">08:00 → 16:30 · minibus + ferry (8h30)</div>
+    <div class="meta"><b>NKS Hotel &amp; Travel</b> via 12Go · réf <b>#12GO30805809</b> · check-in 30 min avant (être à NKS Kuala Tahan pour 7h30) · dépose au Ferry Terminal Pulau Perhentian Besar · bagages 30 kg/pers OK · 97,94 €. <b>⚠️ Taxes à payer sur place à l’entrée des Perhentian : RM20/pers (cash) + RM30/pers (carte).</b></div>
+  </div>
+    <h4 class="blk">🏨 Hébergement</h4>
+    <p><b>Coral View Island Resort ★★</b> (Agoda, compte Ornella) — Perhentian Besar (la grande île, la plus tranquille). Note 8,1/10, emplacement 9,1. ~207 € les 2 nuits.</p>
+        <a href="#top" class="back-top">↑ Retour en haut</a>
+  </div>
+  </div>
+
+<div class="city" id="cameron">
+  <div class="city-banner">
+    <div class="cb-no">Étape 4</div>
+    <h2>Cameron Highlands</h2>
+    <div class="cb-when">20 → 21 juillet · la montagne &amp; le thé</div>
+    <div class="cb-nights">1 nuit</div>
+  </div>
+  <div class="city-body">
+    <h4 class="blk">🚐 Comment y arriver</h4>
+    <div class="trf">
+    <div class="top"><div class="rte">Ferry Perhentian → Kuala Besut</div><div class="dt">20 juil · 08:00→08:30</div></div>
+    <div class="meta">Pulau Perhentian Terminal via 12Go · réf <b>#12GO30805959</b> · pick-up <b>Perhentian Besar main jetty</b> (le ponton principal, pas le resort) · 17,03 €</div>
+  </div>
+  <div class="trf">
+    <div class="top"><div class="rte">Kuala Besut → Cameron</div><div class="dt">20 juil · 09:30→16:00</div></div>
+    <div class="meta"><b>NKS</b> via Bookaway · réf <b>BW5249593</b> · départ Kuala Besut Jetty (là où le ferry dépose) · arrivée Tanah Rata (puis ~10–15 min en Grab vers Kea Farm) · 1h de battement après le ferry, confortable</div>
+  </div>
+    <h4 class="blk">🏨 Hébergement</h4>
+    <p><b>16celsius at Kea Farm Brinchang ★★★★</b> (Agoda, compte Ornella, ID 668797455) — note 7,5/10, ~27 €. Le marché de Kea Farm est à la porte ; le night market de Brinchang est à 5–10 min en Grab.</p>
+        <a href="#top" class="back-top">↑ Retour en haut</a>
+  </div>
+  </div>
+
+<div class="city" id="langkawi">
+  <div class="city-banner sea">
+    <div class="cb-no">Étape 5</div>
+    <h2>Langkawi</h2>
+    <div class="cb-when">21 → 26 juillet · le gros bloc détente</div>
+    <div class="cb-nights">5 nuits</div>
+  </div>
+  <div class="city-body">
+    <h4 class="blk">🚐 Comment y arriver</h4>
+    <div class="trf">
+    <div class="top"><div class="rte">Cameron → Penang (bus)</div><div class="dt">21 juil · 09:00→13:34</div></div>
+    <div class="meta"><b>CS Travel</b> via BusOnlineTicket · réf <b>MWUDT31R</b> · sièges 17 &amp; 18 · Tanah Rata → <b>Penang Sentral à Butterworth</b> (sur le continent, pas l’île !) · 17,04 €. <b>⚠️ L’aéroport est sur l’île : ~40–50 min de Grab (pont).</b></div>
+  </div>
+  <div class="trf">
+    <div class="top"><div class="rte">Penang → Langkawi (vol)</div><div class="dt">21 juil · 15:50→16:30</div></div>
+    <div class="meta">Malaysia Airlines <b>MH5486</b> via 12Go · réf <b>CFHTN2</b> · <b>50 kg de bagage ajoutés</b>. <b>⚠️ Timing serré</b> (~35–45 min de marge) → filer direct en Grab. <b>Plan B :</b> si le bus traîne, racheter un vol plus tard sur place (~30–40 €/pers).</div>
+  </div>
+    <h4 class="blk">🏨 Hébergement</h4>
+    <p><b>Cottage avec piscine</b> (Airbnb, hôte Azrul) — nord-est de l’île, ~237 € les 5 nuits. Bien placé pour Tanjung Rhu et les mangroves de Kilim. Arrivée 14h.</p>
+        <a href="#top" class="back-top">↑ Retour en haut</a>
+  </div>
+  </div>
+
+<div class="city" id="kl2">
+  <div class="city-banner">
+    <div class="cb-no">Étape 6</div>
+    <h2>Kuala Lumpur</h2>
+    <div class="cb-when">26 → 29 juillet · boucle finale, shopping &amp; départ</div>
+    <div class="cb-nights">3 nuits</div>
+  </div>
+  <div class="city-body">
+    <h4 class="blk">🚐 Comment y arriver</h4>
+    <div class="trf">
+    <div class="top"><div class="rte">Langkawi → KL (vol)</div><div class="dt">26 juil · 12:45→13:50</div></div>
+    <div class="meta"><b>AirAsia AK6321</b> via 12Go · réf <b>#EHNB6X</b> · LGK → <b>KUL</b> (le bon aéroport) · bagages 20 kg/pers inclus · puis KLIA Ekspres vers Bukit Bintang · 130,84 €</div>
+  </div>
+    <h4 class="blk">🏨 Hébergement</h4>
+    <p><b>Ceylonz Suites</b> (Airbnb, hôte Shen Yang) — 3 Persiaran Raja Chulan, Bukit Bintang. Tour avec piscine à débordement sur le toit et vue Petronas. Arrivée 26 à 15h, départ 29 à 12h.</p>
+        <a href="#top" class="back-top">↑ Retour en haut</a>
+  </div>
+  </div>
+
+<!-- CHECKLIST -->
+  <h2 class="sec" id="checklist"><span class="no">✦</span> Checklist &amp; à acheter</h2>
+  <p class="sub-intro">Coche au fur et à mesure — c’est sauvegardé sur ce téléphone. Deux listes : ce qu’il reste à faire/acheter avant le 12, et la valise.</p>
+
+  <div class="ck-cat">🛒 À faire / acheter avant le départ</div>
+  <div class="ck-group" id="ck-avant">
+    <label class="ck-item"><span class="ck-box"></span><span class="ck-txt"><b>Permis international</b><span class="ck-sub">Demande faite ✓ — vérifier la réception avant le 12</span></span></label>
+    <label class="ck-item"><span class="ck-box"></span><span class="ck-txt"><b>Réparer les lunettes de soleil</b></span></label>
+    <label class="ck-item"><span class="ck-box"></span><span class="ck-txt"><b>Adaptateur type G</b><span class="ck-sub">Prises britanniques à 3 broches</span></span></label>
+    <label class="ck-item"><span class="ck-box"></span><span class="ck-txt"><b>Antimoustique DEET</b><span class="ck-sub">Pour la jungle de Taman Negara</span></span></label>
+    <label class="ck-item"><span class="ck-box"></span><span class="ck-txt"><b>Crème solaire indice 50</b><span class="ck-sub">Moins cher qu’en Malaisie</span></span></label>
+    <label class="ck-item"><span class="ck-box"></span><span class="ck-txt"><b>Batterie externe</b><span class="ck-sub">Si pas déjà — à mettre en cabine</span></span></label>
+    <label class="ck-item"><span class="ck-box"></span><span class="ck-txt"><b>eSIM Airalo 10 Go / 15 j</b><span class="ck-sub">~17,50 €/tel · installer avant le départ</span></span></label>
+    <label class="ck-item"><span class="ck-box"></span><span class="ck-txt"><b>Médicaments / pilule / lentilles</b><span class="ck-sub">Renouveler en avance + ordonnance</span></span></label>
+    <label class="ck-item"><span class="ck-box"></span><span class="ck-txt"><b>MDAC rempli</b><span class="ck-sub">Le 9 juillet, pour vous deux</span></span></label>
+    <label class="ck-item"><span class="ck-box"></span><span class="ck-txt"><b>Monter les plafonds carte Fortuneo</b><span class="ck-sub">Retraits, dans l’app</span></span></label>
+    <label class="ck-item"><span class="ck-box"></span><span class="ck-txt"><b>Vouchers en PDF hors-ligne</b><span class="ck-sub">Vols, 6 hôtels, 8 transferts</span></span></label>
+  </div>
+
+  <div class="ck-cat">🧳 Valise — vêtements</div>
+  <div class="ck-group">
+    <label class="ck-item"><span class="ck-box"></span><span class="ck-txt">T-shirts légers (séchage rapide)</span></label>
+    <label class="ck-item"><span class="ck-box"></span><span class="ck-txt">Shorts + 1 pantalon léger</span></label>
+    <label class="ck-item"><span class="ck-box"></span><span class="ck-txt">Tenues couvrantes (mosquées/temples) + châle</span></label>
+    <label class="ck-item"><span class="ck-box"></span><span class="ck-txt">Maillots de bain</span></label>
+    <label class="ck-item"><span class="ck-box"></span><span class="ck-txt">Petit pull/sweat <span class="ck-sub">clim des bus + Cameron</span></span></label>
+    <label class="ck-item"><span class="ck-box"></span><span class="ck-txt">Veste imperméable légère / K-way</span></label>
+    <label class="ck-item"><span class="ck-box"></span><span class="ck-txt">Sous-vêtements + chaussettes + pyjama</span></label>
+  </div>
+
+  <div class="ck-cat">👟 Valise — chaussures</div>
+  <div class="ck-group">
+    <label class="ck-item"><span class="ck-box"></span><span class="ck-txt">Tongs / claquettes</span></label>
+    <label class="ck-item"><span class="ck-box"></span><span class="ck-txt">Baskets confortables <span class="ck-sub">ville, Batu Caves, jungle</span></span></label>
+  </div>
+
+  <div class="ck-cat">🧴 Valise — trousse de toilette &amp; santé</div>
+  <div class="ck-group">
+    <label class="ck-item"><span class="ck-box"></span><span class="ck-txt">Affaires de toilette format voyage</span></label>
+    <label class="ck-item"><span class="ck-box"></span><span class="ck-txt">Crème solaire + après-soleil</span></label>
+    <label class="ck-item"><span class="ck-box"></span><span class="ck-txt">Antimoustique</span></label>
+    <label class="ck-item"><span class="ck-box"></span><span class="ck-txt">Médicaments + ordonnance <span class="ck-sub">en cabine</span></span></label>
+    <label class="ck-item"><span class="ck-box"></span><span class="ck-txt">Petite pharmacie (anti-diarrhée, paracétamol, pansements)</span></label>
+    <label class="ck-item"><span class="ck-box"></span><span class="ck-txt">Lentilles + solution si besoin</span></label>
+  </div>
+
+  <div class="ck-cat">🔌 Valise — électronique</div>
+  <div class="ck-group">
+    <label class="ck-item"><span class="ck-box"></span><span class="ck-txt">Adaptateur type G</span></label>
+    <label class="ck-item"><span class="ck-box"></span><span class="ck-txt">Chargeurs + câbles</span></label>
+    <label class="ck-item"><span class="ck-box"></span><span class="ck-txt">Batterie externe <span class="ck-sub">en cabine</span></span></label>
+    <label class="ck-item"><span class="ck-box"></span><span class="ck-txt">Écouteurs</span></label>
+  </div>
+
+  <div class="ck-cat">📄 Valise — documents (cabine)</div>
+  <div class="ck-group">
+    <label class="ck-item"><span class="ck-box"></span><span class="ck-txt">Passeports (valides 6 mois)</span></label>
+    <label class="ck-item"><span class="ck-box"></span><span class="ck-txt">Vols Qatar + billet de sortie accessible</span></label>
+    <label class="ck-item"><span class="ck-box"></span><span class="ck-txt">Vouchers hôtels + transferts (PDF)</span></label>
+    <label class="ck-item"><span class="ck-box"></span><span class="ck-txt">Confirmation MDAC</span></label>
+    <label class="ck-item"><span class="ck-box"></span><span class="ck-txt">Permis international (si scooter)</span></label>
+    <label class="ck-item"><span class="ck-box"></span><span class="ck-txt">Carte Fortuneo Gold + carte de secours</span></label>
+  </div>
+
+  <div class="ck-cat">🎒 Valise — divers utiles</div>
+  <div class="ck-group">
+    <label class="ck-item"><span class="ck-box"></span><span class="ck-txt">Sac à dos jour (excursions)</span></label>
+    <label class="ck-item"><span class="ck-box"></span><span class="ck-txt">Gourde réutilisable</span></label>
+    <label class="ck-item"><span class="ck-box"></span><span class="ck-txt">Lunettes de soleil + chapeau/casquette</span></label>
+    <label class="ck-item"><span class="ck-box"></span><span class="ck-txt">Pochette étanche <span class="ck-sub">snorkeling, bateau Kilim</span></span></label>
+    <label class="ck-item"><span class="ck-box"></span><span class="ck-txt">Serviette microfibre</span></label>
+    <label class="ck-item"><span class="ck-box"></span><span class="ck-txt">Cadenas (valises/casiers)</span></label>
+  </div>
+
+  <button class="ck-reset" onclick="resetChecklist()">Tout décocher</button>
+  <a href="#top" class="back-top">↑ Retour en haut</a>
+
+  
+<!-- INFOS PRATIQUES -->
+  <h2 class="sec" id="pratique"><span class="no">✦</span> Infos pratiques</h2>
+
+  <h4 class="blk" style="font-family:'Helvetica Neue',Arial,sans-serif;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--jade);margin:18px 0 8px;">💰 Argent &amp; paiement</h4>
+  <ul class="check">
+    <li><b>Cash partout</b> — street food, marchés, petits stands et même le monorail à KL ne prennent que du liquide. Toujours avoir des ringgit (RM) sur soi. 1 € ≈ 4,7 RM.</li>
+    <li><b>Carte Fortuneo Gold</b> — 0 frais paiement et retrait, taux Mastercard sans marge. Monter les plafonds de retrait dans l’app avant de partir. Garder une 2ᵉ carte de secours.</li>
+    <li><b>Retraits sans frais</b> — privilégier les distributeurs <b>Maybank (logo jaune)</b>, pas de frais machine. Retirer de grosses sommes d’un coup.</li>
+    <li><b>Changer des euros</b> — jamais en France ni à l’aéroport (taux pourri). Les petits stands de change en ville (Jalan Alor, Bukit Bintang) ont les meilleurs taux. Ou simplement retirer au distributeur.</li>
+    <li><b>Taxes Perhentian</b> — RM20/pers (cash) + RM30/pers (carte) à payer à l’entrée des îles le 18.</li>
+  </ul>
+
+  <h4 class="blk" style="font-family:'Helvetica Neue',Arial,sans-serif;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--jade);margin:18px 0 8px;">🌧️ Météo</h4>
+  <ul class="check">
+    <li><b>Chaud et humide toute l’année</b> — 28–35°C. Il ne fait jamais froid, même sous la pluie.</li>
+    <li><b>Le schéma type</b> — grand beau la journée, gros orage vers 16h–18h qui rafraîchit, puis ça repart le soir. <b>Faire les activités avant 16h.</b></li>
+    <li><b>La pluie</b> — tombe très fort (mousson) mais rarement plus d’1–2h. Se réfugier dans un café et reprendre après.</li>
+    <li><b>Ne pas regarder la météo iPhone</b> — elle affiche « orage » en permanence pour rien. Utiliser <b>AccuWeather</b> (vue satellite).</li>
+    <li><b>Juillet</b> — côte est (Perhentian) parfaite, côte ouest (Langkawi) très bien aussi. Saison idéale partout.</li>
+  </ul>
+
+  <h4 class="blk" style="font-family:'Helvetica Neue',Arial,sans-serif;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--jade);margin:18px 0 8px;">🧳 À mettre dans la valise</h4>
+  <ul class="check">
+    <li><b>Adaptateur type G</b> — prises britanniques à 3 grosses broches. À acheter avant (ou sur place en superette).</li>
+    <li><b>Antimoustique</b> — beaucoup de végétation même en ville, indispensable surtout à Taman Negara et Langkawi.</li>
+    <li><b>Petit pull / foulard</b> — clim à fond dans les bus, métros et malls. Aussi utile à Cameron (frais en altitude).</li>
+    <li><b>Médicaments + ordonnance</b> — en bagage cabine (pas en soute, au cas où elle serait perdue/en retard).</li>
+    <li><b>Crème solaire</b> indice élevé — ou achat sur place chez <b>Watson</b> (parapharmacie partout, rayon produits coréens / K-beauty).</li>
+    <li><b>Châle/foulard</b> pour mosquées et temples (épaules, genoux et tête couverts).</li>
+  </ul>
+
+  <h4 class="blk" style="font-family:'Helvetica Neue',Arial,sans-serif;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--jade);margin:18px 0 8px;">📋 Bon à savoir</h4>
+  <ul class="check">
+    <li><b>Décalage horaire</b> — +6h en été (midi en France = 18h en Malaisie).</li>
+    <li><b>Entrée</b> — passeport valide 6 mois + billet de sortie (le vol du 29) souvent exigé à l’immigration. MDAC rempli avant.</li>
+    <li><b>Sécurité</b> — la Malaisie est très sûre, pas de quartier à éviter. Anglais très parlé partout.</li>
+    <li><b>Bus souvent en retard</b> — ils viennent souvent d’une ville en amont. Anticiper les correspondances (cf. le 21 juillet).</li>
+    <li><b>SIM/eSIM</b> — reco : <b>Airalo 10 Go / 15 j (~17,50 €/tel)</b>, activable dès l’avion, partage de connexion possible. Ou SIM Hotlink (boutique rouge) ~9 € le mois illimité. Free Mobile passe aussi.</li>
+    <li><b>Si location scooter à Langkawi</b> — on roule à gauche. ⚠️ Sur le permis international : les infos se contredisent selon les loueurs (certains l'exigent couplé au permis français, d'autres louent sans) → l'avoir sur soi et confirmer avec le loueur avant de signer. Casque, photos du véhicule à la prise en main, payer avec la Gold pour l'assurance.</li>
+  </ul>
+
+  <h4 class="blk" style="font-family:'Helvetica Neue',Arial,sans-serif;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--jade);margin:18px 0 8px;">🍜 Le code des menus (halal)</h4>
+  <ul class="check">
+    <li><b>Nasi</b> = riz · <b>Mee/Mi</b> = nouilles · <b>Ayam</b> = poulet. Tu repères vite les plats.</li>
+    <li><b>Roti Canai</b> — crêpe salée indienne avec sauces, incontournable et pas piquant. <b>Nasi Lemak</b> = plat national (sauce rouge qui pique). Plats locaux 2–3 €.</li>
+    <li>⚠️ Cuisine locale <b>très épicée</b> — même en disant « no spicy », ça pique souvent.</li>
+  </ul>
+
+  
+<!-- APPS -->
+  <h2 class="sec" id="apps"><span class="no">✦</span> Les apps indispensables</h2>
+  <div class="apps">
+    <div class="app"><div class="nm">Grab + Bolt</div><div class="ds">Les VTC locaux, à avoir tous les deux. ~4 € pour 30 min. Pour les longs trajets, prendre le WhatsApp du chauffeur et négocier.</div></div>
+    <div class="app"><div class="nm">RedBus / 12Go</div><div class="ds">Réservation bus, trains et ferrys, choix des places. Indispensable entre villes.</div></div>
+    <div class="app"><div class="nm">Agoda</div><div class="ds">Hôtels — revenait systématiquement le moins cher. À comparer avec Booking.</div></div>
+    <div class="app"><div class="nm">XE</div><div class="ds">Conversion de devises, hors ligne. 1 € ≈ 5 ringgit (RM).</div></div>
+    <div class="app"><div class="nm">Maps.me</div><div class="ds">Cartes hors connexion. Google Maps hors ligne fait aussi le job.</div></div>
+    <div class="app"><div class="nm">Klook / GetYourGuide</div><div class="ds">Activités (jet ski, téléphérique, tours) souvent moins cher qu’au guichet.</div></div>
+  </div>
+
+  <!-- BUDGET -->
+  <h2 class="sec" id="budget"><span class="no">✦</span> Budget &amp; ordres de grandeur</h2>
+  <p>Pour deux personnes, <b>hors vols A/R</b> (déjà payés). La vie est très peu chère sur place.</p>
+  <table class="budget">
+    <tr><th>Poste (sur place)</th><th>Estimation (2 pers.)</th></tr>
+    <tr><td>Activités (jet ski, téléphérique, parcs…)</td><td>~250–350 €</td></tr>
+    <tr><td>Grab / Bolt (tout le séjour)</td><td>~100–150 €</td></tr>
+    <tr><td>Nourriture (16 jours, bien manger)</td><td>~350–450 €</td></tr>
+    <tr><td>Extras &amp; imprévus</td><td>~150–250 €</td></tr>
+    <tr><td>Total sur place (hors hôtels/transferts déjà payés)</td><td>~850–1 200 €</td></tr>
+  </table>
+  <p class="note">Hôtels et transferts sont déjà réglés. Hors shopping. À deux, beaucoup de coûts se partagent.</p>
+
+  <!-- BONS RÉFLEXES -->
+  <h2 class="sec" id="reflexes"><span class="no">✦</span> Bons réflexes sur place</h2>
+  <ul class="check">
+    <li><b>Du cash en permanence</b> — beaucoup de stands (surtout night markets) ne prennent pas la carte.</li>
+    <li><b>Grab/Bolt plutôt que taxi</b> — les taxis surfacturent ; un trajet à 80 RM en taxi peut être à 30 RM en Grab.</li>
+    <li><b>Arriver tôt</b> sur les gros sites (Batu Caves, points de vue, temples) — calme et lumière.</li>
+    <li><b>Crème solaire indice élevé</b> — soleil équatorial, surtout en mer.</li>
+    <li><b>Anglais limité hors tourisme</b> — ça passe dans les hôtels, Grab et activités.</li>
+    <li><b>Tenue correcte</b> pour temples et mosquées (épaules/genoux couverts ; pas de short à Batu Caves).</li>
+  </ul>
+
+  <footer>
+    Bon voyage Adem &amp; Ornella · Selamat jalan · جولة سعيدة
+  </footer>
+
+</div>
+
+
+<script>
+  function toggleNav() {
+    document.getElementById('navpanel').classList.toggle('open');
+    document.getElementById('overlay').classList.toggle('open');
+    document.getElementById('burger').classList.toggle('open');
+  }
+
+  // CHECKLIST : coches + sauvegarde (si le navigateur l'autorise)
+  (function() {
+    var KEY = 'malaisie-checklist';
+    var items = Array.prototype.slice.call(document.querySelectorAll('.ck-item'));
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { saved = {}; }
+
+    items.forEach(function(item, i) {
+      var id = 'ck' + i;
+      if (saved[id]) item.classList.add('done');
+      item.addEventListener('click', function(e) {
+        e.preventDefault();
+        item.classList.toggle('done');
+        saved[id] = item.classList.contains('done');
+        try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e) {}
+      });
+    });
+
+    window.resetChecklist = function() {
+      items.forEach(function(item) { item.classList.remove('done'); });
+      saved = {};
+      try { localStorage.removeItem(KEY); } catch(e) {}
+    };
+  })();
+</script>
+
+</body>
+</html>
+</html>
