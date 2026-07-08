@@ -282,6 +282,13 @@
   table.budget th { font-family:"Helvetica Neue",Arial,sans-serif; font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--clay); }
   table.budget td:last-child, table.budget th:last-child { text-align:right; font-variant-numeric: tabular-nums; }
   table.budget tr:last-child td { border-bottom:none; font-weight:700; color:var(--jade-deep); background:var(--sand); }
+  table.recap { width:100%; border-collapse:collapse; margin:18px 0; background:#fff; border-radius:14px; overflow:hidden; border:1px solid var(--line); }
+  table.recap td, table.recap th { padding:11px 14px; text-align:left; font-size:14px; border-bottom:1px solid var(--mist); vertical-align:top; }
+  table.recap th { font-family:"Helvetica Neue",Arial,sans-serif; font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--clay); }
+  table.recap td:last-child { font-weight:700; color:var(--jade-deep); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  table.recap tr:last-child td { border-bottom:none; }
+  .cross { display:inline-block; font-family:"Helvetica Neue",Arial,sans-serif; font-size:11.5px; letter-spacing:0.04em; color:var(--jade); text-decoration:none; border:1px solid var(--jade); border-radius:20px; padding:3px 11px; margin:8px 0 2px; transition:all .15s; }
+  .cross:hover { background:var(--jade); color:#fff; }
 
   .note { font-size:13px; color:#6b7470; font-style:italic; margin-top:8px; }
 
@@ -428,6 +435,7 @@
   <a href="#depart" onclick="toggleNav()">Jour du départ 🚌</a>
   <a href="#vols" onclick="toggleNav()">Les vols ✈️</a>
   <a href="#avant" onclick="toggleNav()">Avant de partir</a>
+  <a href="#recap" onclick="toggleNav()">Récap réservations</a>
   <div class="nav-div"></div>
   <div class="nav-title">Hébergement &amp; transferts</div>
   <a href="#kl1" onclick="toggleNav()">Kuala Lumpur <span class="a-sub">13–16 juil · arrivée</span></a>
@@ -440,9 +448,6 @@
   <div class="nav-title">Pratique</div>
   <a href="#checklist" onclick="toggleNav()">Checklist &amp; à acheter</a>
   <a href="#pratique" onclick="toggleNav()">Infos pratiques</a>
-  <a href="#apps" onclick="toggleNav()">Apps utiles</a>
-  <a href="#budget" onclick="toggleNav()">Budget</a>
-  <a href="#reflexes" onclick="toggleNav()">Bons réflexes</a>
 </nav>
 
 <header class="hero" id="top">
@@ -456,10 +461,29 @@
 
   <p class="lead">Tout est réservé, du premier au dernier jour : vols, six hôtels et tous les transferts. Ce carnet <strong>logistique</strong> regroupe vols, hébergements, transferts et infos pratiques — rien d'autre. Le programme jour par jour, les activités et les restos sont dans le carnet <strong>« Planning »</strong> séparé. Bonne nouvelle pour juillet : la saison est idéale partout, et la nourriture halal est partout.</p>
 
+  <h2 class="sec" id="recap"><span class="no">✦</span> Récap réservations</h2>
+  <p style="margin-bottom:6px;">Toutes les réfs d'un coup — pratique à sortir vite fait devant un guichet ou un chauffeur.</p>
+  <table class="recap">
+    <tr><th>Date</th><th>Trajet</th><th>Compagnie · réf</th></tr>
+    <tr><td>12→13 juil</td><td>CDG → Doha → Kuala Lumpur</td><td>Qatar QR040/QR854</td></tr>
+    <tr><td>16 juil</td><td>KL → Taman Negara</td><td>Han Travel · 30805738</td></tr>
+    <tr><td>18 juil</td><td>Taman Negara → Perhentian</td><td>NKS · 12GO30805809</td></tr>
+    <tr><td>20 juil</td><td>Ferry Perhentian → Kuala Besut</td><td>12Go · 12GO30805959</td></tr>
+    <tr><td>20 juil</td><td>Kuala Besut → Cameron</td><td>NKS · BW5249593</td></tr>
+    <tr><td>21 juil</td><td>Cameron → Penang (bus)</td><td>CS Travel · MWUDT31R</td></tr>
+    <tr><td>21 juil</td><td>Penang → Langkawi (vol)</td><td>Malaysia Air · CFHTN2</td></tr>
+    <tr><td>26 juil</td><td>Langkawi → KL (vol)</td><td>AirAsia · EHNB6X</td></tr>
+    <tr><td>29→30 juil</td><td>Kuala Lumpur → Doha → CDG</td><td>Qatar QR855/QR041</td></tr>
+  </table>
+  <p class="note">Le détail complet de chaque transfert (horaires, points de rdv, bagages, prix) est dans chaque étape ci-dessous.</p>
+  <a href="#top" class="back-top">↑ Retour en haut</a>
+
+
+
   
 <!-- JOUR DU DEPART -->
   <h2 class="sec" id="depart"><span class="no">✦</span> Jour du départ · dim. 12 juillet</h2>
-  <p>Le plan pour rejoindre CDG depuis Tours : <strong>FlixBus jusqu’à Paris-Bercy, puis métro 14 + RER B + CDGVAL jusqu’au Terminal 1.</strong> Arrivée prévue au Terminal 1 vers 11h27, soit ~5h avant le vol. Large.</p>
+  <p>Le plan pour rejoindre CDG depuis Tours : <strong>FlixBus jusqu’à Paris-Bercy, puis métro 14 + RER B + CDGVAL jusqu’au Terminal 1.</strong> Arrivée prévue au Terminal 1 vers 11h27, soit ~5h45 avant le vol. Très large.</p>
 
   <div class="flight">
     <div class="day">1 · FlixBus · réservé</div>
@@ -480,13 +504,13 @@
       <b>③ RER B</b> à Châtelet direction « Aéroport Charles de Gaulle 2 ». Descendre à <b>Aéroport CDG 1</b> (11 arrêts, ~35 min). ⚠️ Bien prendre un RER qui dessert CDG (ex. missions EPON, ERUI…).<br>
       <b>④ CDGVAL</b> (navette automatique <b>gratuite</b>) : de la gare RER, prendre le CDGVAL jusqu’au <b>Terminal 1</b> (~5 min, toutes les 4-5 min). C’est l’étape finale pour rejoindre le hall du Terminal 1 d’où part le vol Qatar.<br>
       <b>Billet</b> : « Ticket Paris Région – Aéroports » (14 €/pers), à acheter à l’avance sur l’app <b>Île-de-France Mobilités</b>. Il couvre métro + RER ; le CDGVAL est gratuit.<br>
-      <b>Exemple horaire</b> : Bercy 10:31 → Châtelet 10:35 → RER B 10:41 → CDG 1 à 11:15 → CDGVAL → Terminal 1 à <b>11:27</b>. Soit ~5h avant le vol. 👌
+      <b>Exemple horaire</b> : Bercy 10:31 → Châtelet 10:35 → RER B 10:41 → CDG 1 à 11:15 → CDGVAL → Terminal 1 à <b>11:27</b>. Soit ~5h45 avant le vol. 👌
     </div>
   </div>
 
   <div class="tip"><span class="t">⚠️ La veille</span>Vérifier les éventuels travaux sur le RER B (fréquents le week-end l’été) sur l’app Transilien. En cas d’interruption, des bus de remplacement existent mais c’est plus long — partir un peu plus tôt dans ce cas.</div>
 
-  <div class="tip"><span class="t">Enregistrement &amp; embarquement</span>Comptoirs Qatar ouverts ~3h avant (≈ 13h25), fermeture ~1h avant (≈ 15h25). Embarquement vers 15h30, porte fermée ≈ 16h05. Décollage 16h25. Avec une arrivée à CDG vers 11h15, tout le temps de souffler et manger côté boarding.</div>
+  <div class="tip"><span class="t">Enregistrement &amp; embarquement</span>Comptoirs Qatar ouverts ~3h avant (≈ 14h15), fermeture ~1h avant (≈ 16h15). Embarquement vers 16h20, porte fermée ≈ 16h55. Décollage 17h15. Avec une arrivée à CDG vers 11h27, tout le temps de souffler et manger côté boarding.</div>
 
   <a href="#top" class="back-top">↑ Retour en haut</a>
 
@@ -496,11 +520,11 @@
   <div class="flight">
     <div class="day">Aller · dimanche 12 juillet · Qatar Airways</div>
     <div class="route">
-      <div class="pt"><div class="code">CDG</div><div class="time">16:25</div></div>
-      <div class="mid"><div class="det">escale 1h50 à Doha (DOH)</div><div class="dash"></div><div class="det">QR040 A380 · puis QR854 B787</div></div>
+      <div class="pt"><div class="code">CDG</div><div class="time">17:15</div></div>
+      <div class="mid"><div class="det">escale 1h à Doha (DOH)</div><div class="dash"></div><div class="det">QR040 A380 · puis QR854 B787</div></div>
       <div class="pt"><div class="code">KUL</div><div class="time">14:15 <small>+1</small></div></div>
     </div>
-    <div class="ref">CDG→DOH 16:25–23:45 (QR040) · DOH→KUL 01:35–14:15 le 13 (QR854) · arrivée Terminal 1 · 25 kg en soute + 7 kg cabine. En transit à Doha : suivre les panneaux « Transfer », bagages transférés automatiquement, pas de visa Qatar.</div>
+    <div class="ref">CDG→DOH 17:15–00:35 le 13 (QR040) · DOH→KUL 01:35–14:15 le 13 (QR854) · arrivée Terminal 1 · 25 kg en soute + 7 kg cabine. En transit à Doha : suivre les panneaux « Transfer », bagages transférés automatiquement, pas de visa Qatar.</div>
   </div>
   <div class="flight">
     <div class="day">Retour · mercredi 29 juillet · Qatar Airways</div>
@@ -534,6 +558,7 @@
     <div class="cb-nights">3 nuits</div>
   </div>
   <div class="city-body">
+    <a href="Malaisie-Planning.html#kl1" class="cross">📅 Voir le programme de cette étape →</a>
     <h4 class="blk">🚐 Comment y arriver</h4>
     <p><b>Aéroport KUL → KL Sentral</b> en KLIA Ekspres (~12 €, 30 min, à acheter sur place). Le train arrive directement à KL Sentral, à côté de l’hôtel.</p>
     <h4 class="blk">🏨 Hébergement</h4>
@@ -550,6 +575,7 @@
     <div class="cb-nights">2 nuits</div>
   </div>
   <div class="city-body">
+    <a href="Malaisie-Planning.html#taman" class="cross">📅 Voir le programme de cette étape →</a>
     <h4 class="blk">🚐 Comment y arriver</h4>
     <div class="trf">
     <div class="top"><div class="rte">KL → Taman Negara</div><div class="dt">16 juil</div></div>
@@ -570,6 +596,7 @@
     <div class="cb-nights">2 nuits</div>
   </div>
   <div class="city-body">
+    <a href="Malaisie-Planning.html#perhentian" class="cross">📅 Voir le programme de cette étape →</a>
     <h4 class="blk">🚐 Comment y arriver</h4>
     <div class="trf">
     <div class="top"><div class="rte">Taman Negara → Perhentian Besar</div><div class="dt">18 juil</div></div>
@@ -590,6 +617,7 @@
     <div class="cb-nights">1 nuit</div>
   </div>
   <div class="city-body">
+    <a href="Malaisie-Planning.html#cameron" class="cross">📅 Voir le programme de cette étape →</a>
     <h4 class="blk">🚐 Comment y arriver</h4>
     <div class="trf">
     <div class="top"><div class="rte">Ferry Perhentian → Kuala Besut</div><div class="dt">20 juil · 08:00→08:30</div></div>
@@ -613,6 +641,7 @@
     <div class="cb-nights">5 nuits</div>
   </div>
   <div class="city-body">
+    <a href="Malaisie-Planning.html#langkawi" class="cross">📅 Voir le programme de cette étape →</a>
     <h4 class="blk">🚐 Comment y arriver</h4>
     <div class="trf">
     <div class="top"><div class="rte">Cameron → Penang (bus)</div><div class="dt">21 juil · 09:00→13:34</div></div>
@@ -636,6 +665,7 @@
     <div class="cb-nights">3 nuits</div>
   </div>
   <div class="city-body">
+    <a href="Malaisie-Planning.html#kl2" class="cross">📅 Voir le programme de cette étape →</a>
     <h4 class="blk">🚐 Comment y arriver</h4>
     <div class="trf">
     <div class="top"><div class="rte">Langkawi → KL (vol)</div><div class="dt">26 juil · 12:45→13:50</div></div>
@@ -728,15 +758,6 @@
 <!-- INFOS PRATIQUES -->
   <h2 class="sec" id="pratique"><span class="no">✦</span> Infos pratiques</h2>
 
-  <h4 class="blk" style="font-family:'Helvetica Neue',Arial,sans-serif;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--jade);margin:18px 0 8px;">💰 Argent &amp; paiement</h4>
-  <ul class="check">
-    <li><b>Cash partout</b> — street food, marchés, petits stands et même le monorail à KL ne prennent que du liquide. Toujours avoir des ringgit (RM) sur soi. 1 € ≈ 4,7 RM.</li>
-    <li><b>Carte Fortuneo Gold</b> — 0 frais paiement et retrait, taux Mastercard sans marge. Monter les plafonds de retrait dans l’app avant de partir. Garder une 2ᵉ carte de secours.</li>
-    <li><b>Retraits sans frais</b> — privilégier les distributeurs <b>Maybank (logo jaune)</b>, pas de frais machine. Retirer de grosses sommes d’un coup.</li>
-    <li><b>Changer des euros</b> — jamais en France ni à l’aéroport (taux pourri). Les petits stands de change en ville (Jalan Alor, Bukit Bintang) ont les meilleurs taux. Ou simplement retirer au distributeur.</li>
-    <li><b>Taxes Perhentian</b> — RM20/pers (cash) + RM30/pers (carte) à payer à l’entrée des îles le 18.</li>
-  </ul>
-
   <h4 class="blk" style="font-family:'Helvetica Neue',Arial,sans-serif;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--jade);margin:18px 0 8px;">🌧️ Météo</h4>
   <ul class="check">
     <li><b>Chaud et humide toute l’année</b> — 28–35°C. Il ne fait jamais froid, même sous la pluie.</li>
@@ -774,42 +795,7 @@
   </ul>
 
   
-<!-- APPS -->
-  <h2 class="sec" id="apps"><span class="no">✦</span> Les apps indispensables</h2>
-  <div class="apps">
-    <div class="app"><div class="nm">Grab + Bolt</div><div class="ds">Les VTC locaux, à avoir tous les deux. ~4 € pour 30 min. Pour les longs trajets, prendre le WhatsApp du chauffeur et négocier.</div></div>
-    <div class="app"><div class="nm">RedBus / 12Go</div><div class="ds">Réservation bus, trains et ferrys, choix des places. Indispensable entre villes.</div></div>
-    <div class="app"><div class="nm">Agoda</div><div class="ds">Hôtels — revenait systématiquement le moins cher. À comparer avec Booking.</div></div>
-    <div class="app"><div class="nm">XE</div><div class="ds">Conversion de devises, hors ligne. 1 € ≈ 5 ringgit (RM).</div></div>
-    <div class="app"><div class="nm">Maps.me</div><div class="ds">Cartes hors connexion. Google Maps hors ligne fait aussi le job.</div></div>
-    <div class="app"><div class="nm">Klook / GetYourGuide</div><div class="ds">Activités (jet ski, téléphérique, tours) souvent moins cher qu’au guichet.</div></div>
-  </div>
-
-  <!-- BUDGET -->
-  <h2 class="sec" id="budget"><span class="no">✦</span> Budget &amp; ordres de grandeur</h2>
-  <p>Pour deux personnes, <b>hors vols A/R</b> (déjà payés). La vie est très peu chère sur place.</p>
-  <table class="budget">
-    <tr><th>Poste (sur place)</th><th>Estimation (2 pers.)</th></tr>
-    <tr><td>Activités (jet ski, téléphérique, parcs…)</td><td>~250–350 €</td></tr>
-    <tr><td>Grab / Bolt (tout le séjour)</td><td>~100–150 €</td></tr>
-    <tr><td>Nourriture (16 jours, bien manger)</td><td>~350–450 €</td></tr>
-    <tr><td>Extras &amp; imprévus</td><td>~150–250 €</td></tr>
-    <tr><td>Total sur place (hors hôtels/transferts déjà payés)</td><td>~850–1 200 €</td></tr>
-  </table>
-  <p class="note">Hôtels et transferts sont déjà réglés. Hors shopping. À deux, beaucoup de coûts se partagent.</p>
-
-  <!-- BONS RÉFLEXES -->
-  <h2 class="sec" id="reflexes"><span class="no">✦</span> Bons réflexes sur place</h2>
-  <ul class="check">
-    <li><b>Du cash en permanence</b> — beaucoup de stands (surtout night markets) ne prennent pas la carte.</li>
-    <li><b>Grab/Bolt plutôt que taxi</b> — les taxis surfacturent ; un trajet à 80 RM en taxi peut être à 30 RM en Grab.</li>
-    <li><b>Arriver tôt</b> sur les gros sites (Batu Caves, points de vue, temples) — calme et lumière.</li>
-    <li><b>Crème solaire indice élevé</b> — soleil équatorial, surtout en mer.</li>
-    <li><b>Anglais limité hors tourisme</b> — ça passe dans les hôtels, Grab et activités.</li>
-    <li><b>Tenue correcte</b> pour temples et mosquées (épaules/genoux couverts ; pas de short à Batu Caves).</li>
-  </ul>
-
-  <footer>
+<footer>
     Bon voyage Adem &amp; Ornella · Selamat jalan · جولة سعيدة
   </footer>
 
